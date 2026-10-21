@@ -95,7 +95,7 @@ namespace CrcAppender
         {
             Span<byte> crc32Address = stackalloc byte[sizeof(uint)];
             binaryStream.Seek(Crc32Address, SeekOrigin.Begin);
-            binaryStream.Read(crc32Address);
+            binaryStream.ReadExactly(crc32Address);
 
             crc32Address = BitConverter.GetBytes(BitConverter.ToUInt32(crc32Address) + (uint)fsLength);
 
